@@ -30,8 +30,8 @@ Plug 'windwp/nvim-autopairs' " Adds autopopulating closing parens/brackets/brace
 Plug 'tomtom/tcomment_vim' " Use gc to toggle comments or gcc for a single line
 Plug 'neovim/nvim-lspconfig' " starts language servers, I think
 Plug 'EinfachToll/DidYouMean' " Shows suggestions when you try to open the wrong filename
-Plug 'ruanyl/vim-gh-line' " type gh to open selected or current line in github
-Plug '~/Code/remote-gh-line.nvim' " <leader>gH opens the line on GitHub for sandbox-synced dirs
+Plug 'ruanyl/vim-gh-line' " <leader>gb blame, <leader>go repo on GitHub
+Plug '~/Code/remote-gh-line.nvim' " <leader>gh opens the line on GitHub, incl. sandbox-synced dirs
 Plug 'karb94/neoscroll.nvim' " smooth scrolling
 Plug 'hrsh7th/nvim-cmp' " autocomplete
 Plug 'hrsh7th/cmp-nvim-lsp' " lsp source for nvim-cmp
@@ -568,13 +568,15 @@ nnoremap <Leader>cl :call CopyFilenameWithLine()<CR>
 vnoremap <Leader>cl :call CopyFilenameWithLine()<CR>
 
 " ----------------------------------------------------------------------------
-" Open current file/line on GitHub Enterprise for Unison-synced sandbox dirs
-" (dev-mc, automattic-sandbox), which have no local .git. Use <leader>gH (or
-" :RemoteGHLine, :RemoteGHLine! to copy); <leader>gh still works for real
-" local git repos.
+" <leader>gh opens the current file/line on GitHub for any repo (or
+" :RemoteGHLine, :RemoteGHLine! to copy). Unison-synced sandbox dirs (dev-mc,
+" automattic-sandbox) have no local .git, so those resolve over SSH.
+" vim-gh-line keeps <leader>gb (blame) and <leader>go (repo).
 " ----------------------------------------------------------------------------
+let g:gh_line_map_default = 0
 lua << EOF
 require('remote-gh-line').setup({
+  keymap = '<leader>gh',
   host = 'wpsandbox',
   roots = {
     ['~/Code/dev-mc'] = '/home/missioncontrol/public_html',
