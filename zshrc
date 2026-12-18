@@ -168,3 +168,7 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 
 # Enable grepdef indexes
 export GREPDEF_INDEX=1
+
+sb() {
+  AUTOSSH_GATETIME=0 autossh -M 0 -t wpsandbox 'tmux attach || tmux new'
+}
