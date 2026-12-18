@@ -586,6 +586,7 @@ require('remote-gh-line').setup({
 })
 
 require('remote-git-signs').setup({
+  github_blame = true, -- the sandbox's wpcom clone is shallow
   on_attach = function(bufnr)
     local rgs = require('remote-git-signs')
     local function map(lhs, rhs, desc)
