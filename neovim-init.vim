@@ -32,6 +32,7 @@ Plug 'neovim/nvim-lspconfig' " starts language servers, I think
 Plug 'EinfachToll/DidYouMean' " Shows suggestions when you try to open the wrong filename
 Plug 'ruanyl/vim-gh-line' " <leader>gb blame, <leader>go repo on GitHub
 Plug '~/Code/remote-gh-line.nvim' " <leader>gh opens the line on GitHub, incl. sandbox-synced dirs
+Plug '~/Code/remote-git-signs.nvim' " gitsigns-style signs for sandbox-synced dirs (reuses remote-gh-line roots)
 Plug 'karb94/neoscroll.nvim' " smooth scrolling
 Plug 'hrsh7th/nvim-cmp' " autocomplete
 Plug 'hrsh7th/cmp-nvim-lsp' " lsp source for nvim-cmp
@@ -582,6 +583,21 @@ require('remote-gh-line').setup({
     ['~/Code/dev-mc'] = '/home/missioncontrol/public_html',
     ['~/Code/automattic-sandbox'] = '/home/wpcom/public_html',
   },
+})
+
+require('remote-git-signs').setup({
+  on_attach = function(bufnr)
+    local rgs = require('remote-git-signs')
+    local function map(lhs, rhs, desc)
+      vim.keymap.set('n', lhs, rhs, { buffer = bufnr, desc = desc })
+    end
+    map(']c', function() rgs.next_hunk() end, 'Next hunk (remote)')
+    map('[c', function() rgs.prev_hunk() end, 'Previous hunk (remote)')
+    map('<leader>hp', rgs.preview_hunk, 'Preview hunk (remote)')
+    map('<leader>hr', rgs.reset_hunk, 'Reset hunk (remote)')
+    map('<leader>hs', rgs.stage_hunk, 'Stage hunk (remote)')
+    map('<leader>hb', function() rgs.blame_line({ full = true }) end, 'Blame line (remote)')
+  end,
 })
 EOF
 
